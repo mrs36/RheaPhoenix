@@ -26,14 +26,7 @@
   }
   *{box-sizing:border-box}
   html,body{background:var(--paper);color:var(--ink)}
-  /* 타이포 기준 — 참고 사이트(u2clab.com)와 동일: rem 기준 10px → 2400px 이하 9px → 768px 이하 8px,
-     본문 1.8rem / 행간 1.6 / 자간 0 */
-  html{font-size:10px}
-  @media (max-width:2400px){html{font-size:9px}}
-  @media (max-width:768px){html{font-size:8px}}
-  body{margin:0;font-family:var(--font);font-size:1.8rem;line-height:1.6;letter-spacing:0;-webkit-font-smoothing:antialiased;word-break:keep-all}
-  @media (max-width:768px){body{font-size:14px}}
-  h1,h2,h3,h4,p{margin:0}
+  body{margin:0;font-family:var(--font);font-size:16px;-webkit-font-smoothing:antialiased;word-break:keep-all}
   a{color:inherit;text-decoration:none}
   ul{list-style:none;margin:0;padding:0}
   button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -56,18 +49,18 @@
 
   .gnb{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;z-index:2}
   .depth1{display:flex;height:100%}
-  .depth1>li{position:relative;height:100%}
+  .depth1>li{position:relative;width:150px;height:100%}
   .depth1>li>a{
-    position:relative;display:flex;align-items:center;justify-content:center;height:100%;padding:0 3.5rem;
-    font-size:1.8rem;font-weight:500;letter-spacing:0;
+    display:flex;align-items:center;justify-content:center;height:100%;
+    font-size:16.2px;font-weight:500;letter-spacing:-.01em;
     transition:color .3s;
   }
   .depth1>li>a::after{
     content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;background:var(--accent);
-    transform:translateX(-50%);transition:width .5s;
+    transition:width .35s ease,left .35s ease;
   }
   .depth1>li:hover>a,.depth1>li:focus-within>a{color:var(--accent)}
-  .depth1>li:hover>a::after,.depth1>li:focus-within>a::after{width:100%}
+  .depth1>li:hover>a::after,.depth1>li:focus-within>a::after{width:60%;left:20%}
 
   .util{display:flex;align-items:center;gap:6px;flex:0 0 auto;width:180px;justify-content:flex-end}
   .icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
@@ -93,10 +86,10 @@
 
   /* 히어로 배경: 어두운 남색 + 글로우 */
   .hero-glow{
-    position:absolute;top:0;left:0;right:0;max-width:512px;height:800px;margin:0 auto;filter:blur(118px);pointer-events:none;
+    position:absolute;top:0;left:0;right:0;max-width:32rem;height:800px;margin:0 auto;filter:blur(118px);pointer-events:none;
     background:linear-gradient(106.89deg,rgba(192,132,252,.11) 15.73%,rgba(14,165,233,.41) 15.74%,rgba(232,121,249,.26) 56.49%,rgba(79,70,229,.4) 115.91%)
   }
-  @media (min-width:640px){.hero-glow{max-width:768px;height:400px}}
+  @media (min-width:640px){.hero-glow{max-width:48rem;height:400px}}
 
   /* 히어로 하단 흐르는 문구 (참고: miracell.co.kr #mainAbout marquee) — 흰색 30%, 200px, 맨 아래, 배경 위·제품 이미지 아래 */
   .marquee{position:absolute;left:var(--hgutter);right:var(--hgutter);bottom:0;overflow:hidden;pointer-events:none;user-select:none}
@@ -121,15 +114,15 @@
     padding-left:max(0px,calc(var(--gutter) + 40px - var(--hgutter)));
   }
   .tit{
-    margin:0;font-size:min(9rem,6.2vw);line-height:1.2;font-weight:700;letter-spacing:0;
+    margin:0;font-size:clamp(44px,5.3vw,78px);line-height:1.2;font-weight:700;letter-spacing:-.035em;
     color:#fff;text-wrap:balance;
   }
-  .tit .en{font-weight:700;letter-spacing:0}
+  .tit .en{font-weight:800;letter-spacing:-.02em}
   /* 제목이 길어도 한 줄 유지 — 제품 이미지는 텍스트 아래 레이어 (PC) */
   @media (min-width:1024px){.tit{white-space:nowrap}}
   .desc{
-    margin:2rem 0 0;font-size:3rem;line-height:1.6;font-weight:400;color:#ebe9ff;
-    letter-spacing:0;
+    margin:18px 0 0;font-size:clamp(17px,1.875vw,27px);line-height:1.6;font-weight:400;color:#ebe9ff;
+    letter-spacing:-.02em;
   }
   .fade-up{transform:translateY(40px);opacity:.001}
   .slide.is-active .fade-up{animation:fadeUp 1s cubic-bezier(.2,.7,.2,1) forwards}
@@ -169,20 +162,17 @@
   .hero-bg img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center;animation:bgZoom 14s ease-in-out infinite alternate}
   .visual.paused .hero-bg img{animation-play-state:paused}
   @keyframes bgZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
-  .s2 .tit,.s3 .tit{font-size:min(9rem,6.2vw);font-weight:700;line-height:1.2}
-  .s2 .tit .en,.s3 .tit .en{color:#f00;letter-spacing:0}
-  .s2 .desc,.s3 .desc{font-size:3rem;line-height:1.6;font-weight:400;color:#f4d9d7;margin-top:2rem}
-  /* 버튼: 참고 사이트 .more_btn — 높이 5rem 알약형, 1.6rem/500, 아이콘 1.8rem·간격 2.5rem (색은 기존 유지) */
+  .s2 .tit,.s3 .tit{font-size:clamp(44px,3.9vw,75px);font-weight:800;line-height:normal}
+  .s2 .tit .en,.s3 .tit .en{color:#f00;letter-spacing:-.035em}
+  .s2 .desc,.s3 .desc{font-size:clamp(17px,1.3vw,25px);line-height:1.6;font-weight:500;color:#f4d9d7;margin-top:clamp(24px,2.1vw,40px)}
   .s2 .more,.s3 .more{
-    margin-top:5rem;height:5rem;padding:0 2.5rem;border-radius:2em;gap:2.5rem;
+    margin-top:clamp(28px,2.5vw,48px);padding:12px 20px;border-radius:8px;gap:8px;
     background:#fff;color:#000;border:1px solid #7f56d9;box-shadow:0 1px 2px rgba(0,0,0,.05);
-    font-size:1.6rem;font-weight:500;line-height:1;
+    font-size:16px;font-weight:600;line-height:24px;
   }
-  .s2 .more svg,.s3 .more svg{transition:transform .5s}
-  @media (min-width:1024px){.s2 .more:hover svg,.s3 .more:hover svg{transform:translate(2px,-2px)}}
   .s2 .more::before,.s2 .more::after,.s3 .more::before,.s3 .more::after{display:none}
   .s2 .more:hover,.s3 .more:hover{background:#f4f0ff;color:#000}
-  .s2 .more svg,.s3 .more svg{width:1.8rem;height:1.8rem}
+  .s2 .more svg,.s3 .more svg{width:24px;height:24px}
   @media (min-width:1024px){
     /* Rhea 제품 이미지: 시안(1920 기준 680×753, 오른쪽 여백 97px, 위로 14px 걸침) — 콘텐츠 너비 밖까지 나오므로 pic-box를 전체 너비로 */
     .s2 .pic-box{left:0;right:0}
@@ -226,32 +216,28 @@
     --gutter:max(var(--side),calc((100% - var(--hero-wrap)) / 2));
     position:relative;scroll-margin-top:var(--header-h);
   }
-  /* 참고 사이트 .service_sect 값: 카테고리 2.2rem/600 · 제목 7rem/700/행간 1.2 · 설명 1.5rem 아래 본문
-     · 항목 제목 3rem/700 + 아이콘 3rem(간격 .5rem) · 항목 설명 1.6rem 아래 · 자간 0 */
-  .feat .eyebrow{margin:0;font-size:2.2rem;font-weight:600;line-height:1.6;color:var(--feat-blue);letter-spacing:0}
-  .feat .f-tit{margin:0;font-size:7rem;line-height:1.2;font-weight:700;letter-spacing:0;color:var(--navy)}
-  .feat .f-desc{margin:1.5rem 0 0;font-size:1.8rem;line-height:1.6;color:var(--ink);letter-spacing:0}
-  .f-items{display:grid;gap:4rem 3rem;margin:0;padding:0;list-style:none}
-  .f-items h3{display:block;margin:0;font-size:3rem;line-height:1.6;font-weight:700;letter-spacing:0;color:var(--navy)}
-  .f-arr{display:inline-block;vertical-align:-.12em;width:1em;height:1em;margin-left:.5rem;color:#a3a5ad}
+  .feat .eyebrow{margin:0;font-size:clamp(15px,1.05vw,20px);font-weight:700;color:var(--feat-blue);letter-spacing:-.01em}
+  .feat .f-tit{margin:6px 0 0;font-size:clamp(40px,3.3vw,62px);line-height:1.15;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+  .feat .f-desc{margin:22px 0 0;font-size:clamp(15px,.95vw,17px);line-height:1.7;color:var(--ink);letter-spacing:-.02em}
+  .f-items{display:grid;gap:40px 36px;margin:0;padding:0;list-style:none}
+  .f-items h3{display:flex;align-items:center;gap:8px;margin:0;font-size:clamp(19px,1.3vw,24px);font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+  .f-arr{flex:0 0 auto;width:1em;height:1em;color:#a3a5ad}
   /* 제목 줄 수가 달라도 설명이 같은 높이에서 시작 (행 단위 정렬) */
   .f-items li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
   .f-items li>h3{align-self:start}
-  .f-items h3 .nw{white-space:nowrap}
-  .f-items p{margin:1.6rem 0 0;font-size:1.8rem;line-height:1.6;color:var(--muted);letter-spacing:0}
+  .f-items p{margin:12px 0 0;font-size:clamp(14px,.85vw,15.5px);line-height:1.7;color:var(--muted);letter-spacing:-.02em}
   .f-pic{margin:0;overflow:hidden;background:#eef1f6}
   .f-pic img{display:block;width:100%;height:100%;object-fit:cover}
 
   /* Rhea: 텍스트 왼쪽 / 이미지 오른쪽 (화면 오른쪽 끝까지) */
-  /* 섹션 여백: 참고 사이트 --main_cont_pd 17rem (1240 이하 12rem, 768 이하 80px), 이미지↔텍스트 5rem */
-  .feat-rhea{display:flex;align-items:stretch;gap:5rem;padding:17rem 0 17rem var(--gutter)}
+  .feat-rhea{display:flex;align-items:stretch;gap:clamp(40px,4vw,80px);padding:clamp(100px,8vw,150px) 0 clamp(90px,7vw,140px) var(--gutter)}
   .feat-rhea .f-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
   .feat-rhea .f-pic{flex:0 0 44%;aspect-ratio:16/9}
   .feat-rhea .f-pic img{mix-blend-mode:multiply}
   .feat-rhea .f-items{grid-template-columns:repeat(3,minmax(0,1fr))}
 
   /* Phoenix: 이미지 왼쪽 / 텍스트 오른쪽 */
-  .feat-phoenix{display:flex;align-items:stretch;gap:5rem;padding:0 var(--gutter) 17rem}
+  .feat-phoenix{display:flex;align-items:stretch;gap:clamp(32px,3.2vw,60px);padding:0 var(--gutter) clamp(100px,8vw,150px)}
   .feat-phoenix .f-pic{flex:0 0 38.5%;aspect-ratio:393/480}
   .feat-phoenix .f-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(24px,4.4vw,84px) 0 clamp(16px,3vw,60px)}
   .feat-phoenix .f-items{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
@@ -261,15 +247,6 @@
      - 특징 항목 hover: ↗ 화살표 검정 + 오른쪽 위로 3px 이동 */
   .fx-on .fx{opacity:0}
   .fx-on .fx.in{animation:fadeInUp 1s var(--d,0s) both}
-  /* 참고 사이트 반응형 단계 */
-  @media (max-width:1240px){
-    .feat .f-tit{font-size:5.5rem;margin-top:1rem}
-    .f-items h3{font-size:2.5rem}
-    .feat-rhea{padding-top:12rem;padding-bottom:12rem}
-    .feat-phoenix{padding-bottom:12rem}
-    .tit,.s2 .tit,.s3 .tit{font-size:5.5rem}
-    .desc,.s2 .desc,.s3 .desc{font-size:2rem}
-  }
   .fx-on .fx-slow.in{animation-duration:1.8s}
   @keyframes fadeInUp{from{opacity:0;transform:translateY(100px)}to{opacity:1;transform:none}}
   .f-arr{transition:transform .5s,color .5s}
@@ -277,82 +254,62 @@
     .f-items li:hover .f-arr{color:#000;transform:translate(3px,-3px)}
   }
 
-  /* ---------- Contact (Inquiry / 문의사항) ----------
-     참고: u2clab.com 1:1문의 (.inp_wrap) — 폼 폭 104rem, 라벨 1.9rem/600 + 앞쪽 *, 라벨↔입력 1.5rem,
-     입력 높이 6.5rem·좌우 2rem·모서리 .5rem·0.8px 테두리(그림자), 행 간격 4.7rem, 2열 간격 3rem,
-     등록 버튼 가운데. 색은 사이트 기존 색 사용 (파랑 → 강조색, 검정 → 본문색) */
+  /* ---------- Contact (Inquiry / 문의사항) ---------- */
   .contact{
-    scroll-margin-top:var(--header-h);background:#fff;color:var(--ink);
-    padding:17rem 0;
+    --gutter:max(var(--side),calc((100% - var(--hero-wrap)) / 2));
+    scroll-margin-top:var(--header-h);background:#fff;color:#111;
+    padding:clamp(80px,8vw,150px) var(--gutter) clamp(72px,6vw,120px);
   }
   .contact *,.contact *::before,.contact *::after{box-sizing:border-box}
-  .contact-in{width:100%;max-width:104rem;margin:0 auto;padding:0 20px}
-  .contact-head{margin-bottom:8rem}
-  .contact-head .c-eyebrow{margin:0;font-size:2.2rem;font-weight:600;line-height:1.6;letter-spacing:0;color:var(--accent)}
-  .contact-head .c-tit{margin:0;font-size:5.5rem;line-height:1.6;font-weight:700;letter-spacing:0;color:var(--navy)}
-  .c-need{margin:0 0 3rem;text-align:right;font-size:1.3rem;font-weight:400;letter-spacing:0;color:var(--muted)}
-  .c-need span{color:var(--accent)}
-  .c-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4.7rem 3rem}
-  .c-row{grid-column:1 / -1;display:flex;flex-direction:column;min-width:0}
-  .c-row.c-half{grid-column:auto}
-  .c-row>label,.c-row>.c-lab{display:flex;align-items:flex-start;margin-bottom:1.5rem;font-size:1.9rem;font-weight:600;line-height:1.6;letter-spacing:0;color:var(--ink)}
-  .c-row .req{order:-1;margin-right:.3rem;color:var(--accent)}
-  .c-fields{display:flex;align-items:center;min-width:0}
-  .c-fields>.c-sep{flex:0 0 auto;margin:0 1.5rem;font-size:1.8rem;color:var(--ink)}
+  .contact-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:clamp(40px,5vw,100px);align-items:start}
+  .contact-head{position:sticky;top:calc(var(--header-h) + 40px)}
+  .contact-head .c-eyebrow{margin:0;font-size:clamp(18px,1.25vw,24px);font-weight:600;letter-spacing:-.02em;color:var(--accent)}
+  .contact-head .c-tit{margin:8px 0 0;font-size:clamp(40px,3.4vw,65px);line-height:1.3;font-weight:800;letter-spacing:-.025em;color:var(--navy)}
+  .c-need{margin:0;padding-bottom:12px;border-bottom:2px solid #282828;text-align:right;font-size:16px;font-weight:500;letter-spacing:-.05em;color:var(--accent)}
+  .c-row{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;padding:10px 0}
+  .c-row>label,.c-row>.c-lab{font-size:20px;font-weight:700;letter-spacing:-.05em;color:#111}
+  .c-row .req{color:var(--accent);margin-left:6px;font-size:18px}
+  .c-row.c-tall{align-items:start}
+  .c-row.c-tall>label{padding-top:22px}
+  .c-fields{display:flex;align-items:center;gap:10px;min-width:0}
+  .c-fields>.c-sep{flex:0 0 auto;font-size:18px;font-weight:500;color:#111}
   .contact-form input[type=text],.contact-form input[type=email],.contact-form input[type=tel],.contact-form input[type=password],.contact-form select,.contact-form textarea{
-    font:inherit;font-size:1.7rem;font-weight:400;letter-spacing:0;color:var(--ink);width:100%;min-width:0;height:6.5rem;padding:0 2rem;
-    background:#fff;border:0;border-radius:.5rem;box-shadow:0 0 0 .8px var(--line);outline:none;transition:box-shadow .2s
+    font:inherit;font-size:18px;font-weight:500;color:#111;width:100%;min-width:0;height:65px;padding:0 30px;
+    background:#f5f5f5;border:1px solid transparent;border-radius:5px;outline:none;transition:border-color .2s,background .2s
   }
-  .contact-form ::placeholder{color:#a3a5ad}
-  .contact-form select{appearance:none;-webkit-appearance:none;padding-right:4.4rem;cursor:pointer;
-    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7' fill='none' stroke='%23888' stroke-width='1.4'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 2rem center}
-  .contact-form textarea{display:block;height:auto;min-height:17rem;padding:2rem;line-height:1.6;resize:none}
-  .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{box-shadow:0 0 0 .8px var(--ink)}
-  .c-w-460{max-width:none}
-  .c-mail input{flex:0 0 25%}
-  .c-mail select{flex:1 1 auto;margin-left:1.5rem}
-  .c-fields select#c-tel1{flex:0 0 25%}
-  /* 회신방법: 참고 사이트 radio_box (알약형, 선택 시 채움) */
-  .c-radios{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
-  .c-radios label{position:relative;display:inline-flex;align-items:center;height:4.2rem;padding:0 2rem;font-size:1.6rem;font-weight:600;letter-spacing:0;color:#a3a5ad;border:1px solid #a3a5ad;border-radius:2em;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
-  .c-radios input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-  .c-radios label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
-  .c-radios label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
-  .c-note{margin:1rem 0 0;padding-left:1em;font-size:1.3rem;font-weight:400;letter-spacing:0;color:var(--muted)}
-  /* 약관동의: 참고 사이트 term_box */
-  .c-agree{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:2rem;border-radius:.5rem;box-shadow:0 0 0 .8px var(--line)}
-  .c-agree label{display:inline-flex;align-items:center;gap:1rem;font-size:1.6rem;font-weight:500;color:var(--ink);cursor:pointer}
-  .c-agree input{accent-color:var(--accent);width:2rem;height:2rem;margin:0}
-  .c-view{flex:0 0 auto;height:4.2rem;padding:0 2rem;font:inherit;font-size:1.5rem;font-weight:500;letter-spacing:0;color:var(--ink);background:#fff;border:0;border-radius:.5rem;box-shadow:0 0 0 .8px var(--ink);cursor:pointer;transition:background-color .3s,color .3s}
-  .c-btns{display:flex;justify-content:center;gap:10px;padding-top:10rem}
-  .c-btns button{min-width:17rem;height:5.5rem;padding:0 4rem;font:inherit;font-size:1.7rem;font-weight:500;letter-spacing:0;color:#fff;border:0;border-radius:.5rem;cursor:pointer;transition:opacity .2s}
+  .contact-form select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;
+    background:#f5f5f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7' fill='none' stroke='%23888' stroke-width='1.4'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 22px center}
+  .contact-form textarea{height:380px;padding:22px 30px;resize:none}
+  .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--navy);background-color:#fff}
+  .c-w-460{max-width:460px}
+  .c-radios{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;width:100%;height:65px;padding:0 30px;background:#f5f5f5;border-radius:5px}
+  .c-radios label{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:500;letter-spacing:-.05em;cursor:pointer}
+  .c-radios input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+  .c-note{margin:10px 0 0;font-size:14px;font-weight:500;letter-spacing:-.05em;color:#888}
+  .c-agree{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+  .c-agree label{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:500;color:#222;cursor:pointer}
+  .c-agree input{accent-color:var(--accent);width:22px;height:22px;margin:0}
+  .c-view{flex:0 0 auto;height:45px;padding:0 35px;font:inherit;font-size:17px;font-weight:700;letter-spacing:-.05em;color:#222;background:none;border:2px solid #222;border-radius:23px;cursor:pointer}
+  .c-btns{display:flex;justify-content:center;gap:10px;padding-top:50px}
+  .c-btns button{width:215px;height:60px;font:inherit;font-size:18px;font-weight:700;letter-spacing:-.02em;color:#fff;border:0;border-radius:5px;cursor:pointer;transition:opacity .2s}
+  .c-btns button:hover{opacity:.85}
   .c-btns .c-send{background:var(--accent)}
-  @media (min-width:1024px){
-    .c-btns button:hover{opacity:.85}
-    .c-view:hover{background:var(--ink);color:#fff}
-    .c-radios label:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-  }
-  @media (max-width:1240px){.contact{padding:12rem 0}}
-  @media (max-width:768px){
-    .contact{padding:80px 0}
-    .contact-head{margin-bottom:40px}
-    .contact-head .c-tit{font-size:30px}
-    .c-grid{grid-template-columns:minmax(0,1fr);gap:25px 0}
-    .c-row.c-half{grid-column:1 / -1}
-    .c-row>label,.c-row>.c-lab{font-size:15px;margin-bottom:10px}
-    .contact-form input[type=text],.contact-form input[type=email],.contact-form input[type=tel],.contact-form input[type=password],.contact-form select{height:45px;padding:0 10px;font-size:14px}
-    .contact-form select{padding-right:28px;background-position:right 10px center}
-    .contact-form textarea{font-size:14px;padding:10px}
-    .c-fields>.c-sep{margin:0 7px;font-size:14px}
+  @media (max-width:1023px){
+    .contact-in{grid-template-columns:1fr;gap:36px}
+    .contact-head{position:static}
+    .c-row{grid-template-columns:1fr;gap:8px;padding:12px 0}
+    .c-row.c-tall>label{padding-top:0}
+    .c-w-460{max-width:none}
+    .contact-form input[type=text],.contact-form input[type=email],.contact-form input[type=tel],.contact-form input[type=password],.contact-form select,.contact-form textarea,.c-radios{height:56px}
+    .contact-form input[type=text],.contact-form input[type=email],.contact-form input[type=tel],.contact-form input[type=password],.contact-form select,.contact-form textarea{padding-left:18px;padding-right:18px}
+    .contact-form textarea{height:240px}
+    .c-radios{padding:0 18px;gap:8px 20px;height:auto;min-height:56px;padding-top:12px;padding-bottom:12px}
+    .c-fields select{padding-left:12px!important;padding-right:28px!important;background-position:right 10px center}
     .c-mail{flex-wrap:wrap}
-    .c-mail input{flex:0 0 calc(50% - 14px);width:calc(50% - 14px)}
-    .c-mail select{flex:1 0 100%;margin:15px 0 0}
-    .c-radios label{font-size:14px}
-    .c-note{font-size:11px}
-    .c-agree{flex-wrap:wrap;padding:15px 10px}
-    .c-agree label{font-size:13px}
-    .c-btns{padding-top:40px}
-    .c-btns button{flex:1;width:auto;height:45px;font-size:15px}
+    .c-mail input{flex:1 1 0;width:auto}
+    .c-mail select{flex:1 0 100%;width:100%}
+    .c-agree{flex-wrap:wrap}
+    .c-btns button{flex:1;width:auto}
   }
 
   /* ---------- Mobile nav ---------- */
@@ -366,11 +323,11 @@
   .m-nav .top{display:flex;justify-content:space-between;align-items:center;height:52px;margin-bottom:24px}
   .m-nav .top .logo-svg{height:34px}
   .m-list>li{border-bottom:1px solid var(--line)}
-  .m-list>li>a{display:block;padding:20px 0;font-size:22px;font-weight:700;letter-spacing:0}
+  .m-list>li>a{display:block;padding:20px 0;font-size:22px;font-weight:700;letter-spacing:-.02em}
   .m-list>li>a:hover{color:var(--accent)}
 
   @media (max-width:1180px){
-    .depth1>li>a{padding:0 2rem}
+    .depth1>li{width:120px}
   }
   @media (max-width:1023px){
     :root{--header-h:64px}
@@ -384,50 +341,43 @@
     .slide,.slide:not(.is-active),.slide.is-active{position:absolute;inset:0;display:block;min-height:0;padding:0}
     .pic-box{position:absolute;inset:0;left:0;right:0;display:block;overflow:hidden;z-index:1}
     .pic-box picture{display:contents}
-    .txt_box{position:absolute;left:0;right:0;top:0;transform:none;padding:28px 20px 0;z-index:2}
+    .txt_box{position:absolute;left:0;right:0;top:0;transform:none;padding:28px 24px 0;z-index:2}
+    .tit{font-size:clamp(30px,8.2vw,46px)}
+    .desc{font-size:15px;margin-top:12px}
     .desc br{display:none}
     .more{margin-top:20px;padding:10px 18px;font-size:14px}
     .slide .pic{position:absolute;left:auto;top:auto;bottom:60px;right:4%;transform:none!important;margin:0;display:block;height:auto;max-width:none;max-height:50%;object-fit:contain;object-position:right bottom}
     .s2 .pic{width:min(84%,340px,44svh)}
     .s3 .pic{width:min(66%,280px,38svh)}
-    .s2 .more,.s3 .more{margin-top:3rem}
+    .s2 .tit,.s3 .tit{font-size:clamp(30px,8.2vw,46px)}
+    .s2 .desc,.s3 .desc{font-size:15px;margin-top:12px}
+    .s2 .more,.s3 .more{margin-top:20px;padding:10px 16px;font-size:14px}
     .ctrl{left:24px;right:auto;top:auto;bottom:24px;transform:none;flex-direction:row}
     .bullets{flex-direction:row}
     .scroll-cue{display:none}
     .marquee .mar_ch{font-size:60px}
-    .feat-rhea,.feat-phoenix{flex-direction:column;gap:30px;padding-inline:20px}
+    .feat-rhea,.feat-phoenix{flex-direction:column;gap:36px;padding-inline:24px}
+    .feat-rhea{padding-top:80px;padding-bottom:72px}
+    .feat-phoenix{padding-bottom:80px}
     .feat-rhea .f-pic,.feat-phoenix .f-pic{flex:none;width:100%}
     .feat-phoenix .f-pic{order:2;aspect-ratio:4/3}
     .feat-phoenix .f-text{order:1;padding:0}
-    .feat-rhea .f-items,.feat-phoenix .f-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 2rem}
-  }
-  /* 참고 사이트 768px 이하 값 */
-  @media (max-width:768px){
-    .tit,.s2 .tit,.s3 .tit{font-size:25px}
-    .desc,.s2 .desc,.s3 .desc{font-size:14px;margin-top:5px}
-    .feat .f-tit{font-size:34px;margin-top:0}
-    .feat .f-desc{font-size:14px}
-    .f-items h3{font-size:18px}
-    .f-items p{font-size:13px;margin-top:5px}
-    .feat-rhea{padding-top:80px;padding-bottom:80px}
-    .feat-phoenix{padding-bottom:80px}
+    .feat-rhea .f-items,.feat-phoenix .f-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
   }
   @media (max-width:560px){
     .feat-rhea .f-items,.feat-phoenix .f-items{grid-template-columns:1fr}
   }
 
   /* ---------- Footer ---------- */
-  .site-footer{background:#171a47;color:#8b8d93;font-size:1.4rem;line-height:1.6;letter-spacing:0}
-  /* 참고 사이트 footer: 1.4rem, 항목 300 / 항목명 700, Copyright 600 */
-  .f-info p span{font-weight:300}
+  .site-footer{background:#171a47;color:#8b8d93;font-size:13px;line-height:1.5}
   .f-wrap{max-width:calc(1616px + 2*var(--side));margin:0 auto;padding:48px var(--side) 80px;display:grid;grid-template-columns:189px 1fr auto;grid-template-rows:auto auto;column-gap:0;row-gap:40px;align-items:start}
   .f-logo{grid-row:1;grid-column:1;align-self:start;display:block;width:auto;justify-self:start}
   .f-logo .f-logo-svg{height:50px;width:auto}
   .f-logo g{fill:#fff}
   .f-info{grid-row:1;grid-column:2;display:flex;flex-direction:column;gap:6px}
-  .f-info p{display:flex;flex-wrap:wrap;gap:.75em 2em;margin:0;line-height:1.6;font-weight:300}
-  .f-info b{color:#a4a6ab;font-weight:700;margin-right:.5em}
-  .f-copy{grid-row:2;grid-column:2;color:#a4a6ab;font-weight:600;display:flex;align-items:center;gap:4px}
+  .f-info p{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;line-height:1.5}
+  .f-info b{color:#a4a6ab;font-weight:700;margin-right:8px}
+  .f-copy{grid-row:2;grid-column:2;color:#a4a6ab;font-weight:700;display:flex;align-items:center;gap:4px}
   .f-family{grid-row:2;grid-column:3;position:relative;width:180px;justify-self:end}
   .f-family select{appearance:none;-webkit-appearance:none;width:100%;height:36px;padding:0 40px 0 13px;background:rgba(120,120,128,.16);color:#fff;border:0;border-radius:2px;font:inherit;font-size:15px;cursor:pointer}
   .f-family::after{content:"";position:absolute;right:16px;top:12px;width:7px;height:7px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg);pointer-events:none}
@@ -503,7 +453,7 @@
         <p class="tit fade-up"><span class="en">Rhea</span><br>자가 혈액 생리활성 분자 증강</p>
         <p class="desc fade-up">최신 혈액 원심분리 기술을 적용한 완전 자동화 시스템으로<br>고품질 BaM 생산. 자가 유래 BaM을 효과적으로 농축</p>
         <a class="more fade-up" href="#rhea">자세히 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
 
@@ -513,7 +463,7 @@
         <p class="tit fade-up"><span class="en">Phoenix</span><br>BaM 제조 시스템</p>
         <p class="desc fade-up">원클릭 자동화 시스템으로 BaM(생리활성분자),<br>고품질 혈소판을 효율적으로 생성합니다.</p>
         <a class="more fade-up" href="#phoenix">자세히 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
 
@@ -539,9 +489,9 @@
         <p class="f-desc fx" style="--d:.5s">자가 혈액 생리활성 분자 증강 시스템<br>Autologous Bio-active Molecules Enrich System</p>
       </div>
       <ul class="f-items">
-        <li class="fx" style="--d:.4s"><h3>Functional Close <span class="nw">system<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></h3><p>폐쇄형 시스템으로<br>오염 원천 차단</p></li>
-        <li class="fx" style="--d:.6s"><h3>Patented Latham Bowl <span class="nw">Design<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></h3><p>특허된 레이섬 볼 구조로<br>세포 품질 유지</p></li>
-        <li class="fx" style="--d:.8s"><h3>Precision <span class="nw">collection<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></h3><p>스마트 센서로<br>5분 내 정밀 수집</p></li>
+        <li class="fx" style="--d:.4s"><h3>Functional Close system<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></h3><p>폐쇄형 시스템으로<br>오염 원천 차단</p></li>
+        <li class="fx" style="--d:.6s"><h3>Patented Latham Bowl Design<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></h3><p>특허된 레이섬 볼 구조로<br>세포 품질 유지</p></li>
+        <li class="fx" style="--d:.8s"><h3>Precision collection<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></h3><p>스마트 센서로<br>5분 내 정밀 수집</p></li>
       </ul>
     </div>
     <figure class="f-pic fx fx-slow"><img src="img/web/feature-rhea-kit.webp" alt="Rhea 일회용 키트 (레이섬 볼과 수집 백)" width="1600" height="900" loading="lazy" decoding="async"></figure>
@@ -556,10 +506,10 @@
         <p class="f-desc fx" style="--d:.5s">Phoenix는 원클릭 자동화 시스템으로 사용이 간편하며, 유연한 공정을 갖춘 정밀 BaM(생리활성분자) 제조 시스템으로, 고품질 혈소판(DEPA 기준 충족)을 효율적으로 생성합니다.</p>
       </div>
       <ul class="f-items">
-        <li class="fx" style="--d:.5s"><h3>완전 밀폐형 <span class="nw">시스템<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></h3><p>공기 노출 및 감염 위험을<br>원천 차단한 추출 방식</p></li>
-        <li class="fx" style="--d:.6s"><h3>6분 내 신속한 <span class="nw">처리<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></h3><p>레이섬 볼을 이용한<br>고속 회전으로 인한 신속한 처리</p></li>
-        <li class="fx" style="--d:.7s"><h3>2.5배 높은 혈소판 <span class="nw">농도<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></h3><p>광학 센서 기술로 구현한<br>기준치 대비 2.5배 압도적 농축률</p></li>
-        <li class="fx" style="--d:.8s"><h3>자동화 고농축 <span class="nw">시스템<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></h3><p>원클릭으로 고농축 PRP와 PPP를<br>자동으로 동시 추출</p></li>
+        <li class="fx" style="--d:.5s"><h3>완전 밀폐형 시스템<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></h3><p>공기 노출 및 감염 위험을<br>원천 차단한 추출 방식</p></li>
+        <li class="fx" style="--d:.6s"><h3>6분 내 신속한 처리<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></h3><p>레이섬 볼을 이용한<br>고속 회전으로 인한 신속한 처리</p></li>
+        <li class="fx" style="--d:.7s"><h3>2.5배 높은 혈소판 농도<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></h3><p>광학 센서 기술로 구현한<br>기준치 대비 2.5배 압도적 농축률</p></li>
+        <li class="fx" style="--d:.8s"><h3>자동화 고농축 시스템<svg class="f-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></h3><p>원클릭으로 고농축 PRP와 PPP를<br>자동으로 동시 추출</p></li>
       </ul>
     </div>
   </section>
@@ -571,12 +521,11 @@
       </div>
       <form class="contact-form" onsubmit="return false">
         <p class="c-need"><span aria-hidden="true">*</span> 표시는 필수 입력 항목입니다.</p>
-        <div class="c-grid">
         <div class="c-row"><label for="c-cat">카테고리<span class="req">*</span></label>
           <div class="c-w-460"><select id="c-cat" required><option value="">선택</option></select></div></div>
-        <div class="c-row c-half"><label for="c-name">이름/직함<span class="req">*</span></label>
+        <div class="c-row"><label for="c-name">이름/직함<span class="req">*</span></label>
           <input id="c-name" type="text" required></div>
-        <div class="c-row c-half"><label for="c-org">병원명/회사명<span class="req">*</span></label>
+        <div class="c-row"><label for="c-org">병원명/회사명<span class="req">*</span></label>
           <input id="c-org" type="text" required></div>
         <div class="c-row"><label for="c-tel1">휴대전화<span class="req">*</span></label>
           <div class="c-fields">
@@ -606,7 +555,6 @@
         <div class="c-agree">
           <label><input type="checkbox" required>개인정보처리방침에 동의합니다.</label>
           <button type="button" class="c-view">내용 보기</button>
-        </div>
         </div>
         <div class="c-btns">
           <button type="submit" class="c-send">문의하기</button>
