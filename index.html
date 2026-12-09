@@ -379,15 +379,15 @@
     .gnb{display:none}
     .util{width:auto}
     .menu-btn{display:grid}
-    /* 모바일 히어로: 참고 사이트와 같이 높이 85vh − 헤더, 제품 이미지 위 / 텍스트 아래 */
-    .visual{height:calc(85svh - var(--header-h) - env(safe-area-inset-top,0px));min-height:460px;aspect-ratio:auto}
+    /* 모바일 히어로: 한 화면(100svh − 헤더)에 모두 들어오게, 배경 > 제품 > 텍스트 순으로 겹침 */
+    .visual{height:calc(100svh - var(--header-h) - env(safe-area-inset-top,0px));min-height:500px;aspect-ratio:auto}
     .slide,.slide:not(.is-active),.slide.is-active{position:absolute;inset:0;display:block;min-height:0;padding:0}
     .pic-box{position:absolute;inset:0;left:0;right:0;display:block;overflow:hidden;z-index:1}
     .pic-box picture{display:contents}
-    .txt_box{position:absolute;left:0;right:0;top:auto;bottom:60px;transform:none;padding:0 20px;z-index:2}
+    .txt_box{position:absolute;left:0;right:0;top:0;transform:none;padding:28px 20px 0;z-index:2}
     .desc br{display:none}
     .more{margin-top:20px;padding:10px 18px;font-size:14px}
-    .slide .pic{position:absolute;left:0;right:0;top:20px;bottom:auto;transform:none!important;margin:0 auto;display:block;height:auto;max-width:none;max-height:calc(100% - 380px);object-fit:contain;object-position:center top}
+    .slide .pic{position:absolute;left:auto;top:auto;bottom:60px;right:4%;transform:none!important;margin:0;display:block;height:auto;max-width:none;max-height:50%;object-fit:contain;object-position:right bottom}
     .s2 .pic{width:min(84%,340px,44svh)}
     .s3 .pic{width:min(66%,280px,38svh)}
     .s2 .more,.s3 .more{margin-top:3rem}
@@ -411,15 +411,9 @@
     .f-items p{font-size:13px;margin-top:5px}
     .feat-rhea{padding-top:80px;padding-bottom:80px}
     .feat-phoenix{padding-bottom:80px}
-    .slide .pic{max-height:calc(100% - 290px)}
-    /* Features: 참고 사이트 모바일처럼 제목 → 이미지 → 특징 카드 가로 스크롤(다음 카드가 살짝 보임) */
-    .feat-rhea,.feat-phoenix{gap:0}
-    .feat .f-text{display:contents}
-    .feat .f-text>div{order:1}
-    .feat-rhea .f-pic,.feat-phoenix .f-pic{order:2;margin-top:30px}
-    .feat-rhea .f-items,.feat-phoenix .f-items{order:3;display:flex;gap:10px;margin:20px -20px 0 0;padding:0 20px 4px 0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:none}
-    .f-items::-webkit-scrollbar{display:none}
-    .f-items li{display:block;flex:0 0 78%;scroll-snap-align:start;padding:20px;border-radius:.5rem;box-shadow:inset 0 0 0 1px var(--line)}
+  }
+  @media (max-width:560px){
+    .feat-rhea .f-items,.feat-phoenix .f-items{grid-template-columns:1fr}
   }
 
   /* ---------- Footer ---------- */
