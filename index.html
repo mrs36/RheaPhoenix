@@ -394,7 +394,7 @@
   /* ===== PC 디자인 시스템 (Figma "MRS · Desktop 1920 (시안)" 기준 = 참고 사이트 u2clab.com 값, 강조색만 레드) =====
      1024px 이상에만 적용 — 모바일은 기존 유지. 1920 기준 px (참고 사이트 rem 9px 구간 1241~2400px와 동일) */
   .ar-pc{display:none}
-  .c-desc{display:none}
+  .c-desc,.c-cta{display:none}
   @media (min-width:1024px){
     :root{--ink:#000;--navy:#000;--muted:#717171;--line:#e6e6e6}
     body{line-height:1.6;letter-spacing:0}
@@ -435,6 +435,10 @@
     .contact-head .c-eyebrow{font-size:45px;font-weight:700;line-height:1.6;letter-spacing:0;color:#000}
     .contact-head .c-tit{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .c-desc{display:block;margin:13.5px 0 0;font-size:16.2px;line-height:1.6;color:#000}
+    /* Contact Us 버튼 (Figma: 검정 알약 45px, 14.4px/500, 아이콘 16px·간격 22.5px) — 링크 미정 */
+    .c-cta{display:inline-flex;align-items:center;gap:22.5px;height:45px;margin-top:45px;padding:0 22.5px;border-radius:999px;background:#000;color:#fff;font-size:14.4px;font-weight:500;line-height:1;letter-spacing:0;cursor:pointer}
+    .c-cta svg{width:16px;height:16px;transition:transform .5s}
+    .c-cta:hover svg{transform:translate(2px,-2px)}
     .contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42.3px 27px}
     .contact-form>*{grid-column:1 / -1;min-width:0}
     .contact-form>.c-half{grid-column:auto}
@@ -619,6 +623,7 @@
         <p class="c-eyebrow">Inquiry</p>
         <h2 class="c-tit" id="contact-tit">문의사항</h2>
         <p class="c-desc">문의사항 궁금하신 부분이 있으면 문의해보세요.</p>
+        <a class="c-cta">Contact Us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       </div>
       <form class="contact-form" onsubmit="return false">
         <p class="c-need"><span aria-hidden="true">*</span> 표시는 필수 입력 항목입니다.</p>
