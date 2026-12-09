@@ -391,6 +391,106 @@
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     .hero-bg img{animation:none}
   }
+  /* ===== PC 디자인 시스템 (Figma "MRS · Desktop 1920 (시안)" 기준 = 참고 사이트 u2clab.com 값, 강조색만 레드) =====
+     1024px 이상에만 적용 — 모바일은 기존 유지. 1920 기준 px (참고 사이트 rem 9px 구간 1241~2400px와 동일) */
+  .ar-pc{display:none}
+  .c-desc{display:none}
+  @media (min-width:1024px){
+    :root{--ink:#000;--navy:#000;--muted:#717171;--line:#e6e6e6}
+    body{line-height:1.6;letter-spacing:0}
+    .hero-glow{max-width:768px}
+    /* Header GNB: 16.2px/500, 밑줄 0→100% .5s */
+    .depth1>li>a{font-size:16.2px;font-weight:500;letter-spacing:0}
+    .depth1>li>a::after{left:50%;transform:translateX(-50%);transition:width .5s}
+    .depth1>li:hover>a::after,.depth1>li:focus-within>a::after{width:100%;left:50%}
+    /* Hero: 제목 81px/700/1.2, 설명 27px/400/1.6, 버튼 알약형 */
+    .tit,.s2 .tit,.s3 .tit{font-size:81px;font-weight:700;line-height:1.2;letter-spacing:0;white-space:normal;max-width:7.6em}
+    .tit .en,.s2 .tit .en,.s3 .tit .en{font-weight:700;letter-spacing:0}
+    .desc,.s2 .desc,.s3 .desc{margin-top:30px;font-size:27px;font-weight:400;line-height:1.6;letter-spacing:0}
+    .s2 .more,.s3 .more{margin-top:54px;height:46.8px;padding:0 22.5px;gap:22.5px;border:0;border-radius:999px;box-shadow:none;
+      background:#fff;color:#000;font-size:14.4px;font-weight:500;line-height:1;letter-spacing:0}
+    .s2 .more:hover,.s3 .more:hover{background:#fff;color:#000}
+    .s2 .more svg,.s3 .more svg{width:16.2px;height:16.2px;transition:transform .5s}
+    .s2 .more:hover svg,.s3 .more:hover svg{transform:translate(2px,-2px)}
+    .ar-mo{display:none}.ar-pc{display:inline}
+    /* Features: 섹션 여백 153px, 좌측 여백 152px(1616 콘텐츠), 텍스트↔이미지 45px */
+    .feat{--gutter:max(var(--side),calc((100% - 1616px) / 2))}
+    .feat .eyebrow{font-size:19.8px;font-weight:600;line-height:1.6;letter-spacing:0}
+    .feat .f-tit{margin:0;font-size:63px;font-weight:700;line-height:1.2;letter-spacing:0;color:#000}
+    .feat .f-desc{margin:13.5px 0 0;font-size:16.2px;line-height:1.6;letter-spacing:0;color:var(--muted)}
+    .f-items{gap:40px 27px}
+    .f-items h3{display:block;font-size:27px;font-weight:700;line-height:1.6;letter-spacing:0;color:#000}
+    .f-arr{display:inline-block;vertical-align:-.12em;width:1em;height:1em;margin-left:4.5px}
+    .f-items p{margin-top:14.4px;font-size:16.2px;line-height:1.6;letter-spacing:0;color:var(--muted)}
+    .feat-rhea{gap:45px;padding:153px 0 153px var(--gutter)}
+    .feat-rhea .f-pic{flex:0 0 43.8%;aspect-ratio:841/471}
+    .feat-phoenix{gap:45px;padding:0 var(--gutter) 153px;align-items:stretch}
+    .feat-phoenix .f-pic{flex:0 0 38.2%;aspect-ratio:617/679}
+    .feat-phoenix .f-text{padding:clamp(24px,3.6vw,69px) 0}
+    .feat-phoenix .f-items{max-width:631px}
+    .feat .f-text>div:first-child{max-width:485px}
+    /* Contact: 왼쪽 제목(485) + 오른쪽 폼(1041), 참고 사이트 1:1문의 입력 스타일 */
+    .contact{padding:153px 0}
+    .contact-in{max-width:none;width:min(1616px,calc(100% - var(--side)*2));margin:0 auto;padding:0;grid-template-columns:minmax(0,485px) minmax(0,1041px);justify-content:space-between;gap:40px}
+    .contact-head .c-eyebrow{font-size:45px;font-weight:700;line-height:1.6;letter-spacing:0;color:#000}
+    .contact-head .c-tit{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .c-desc{display:block;margin:13.5px 0 0;font-size:16.2px;line-height:1.6;color:#000}
+    .contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42.3px 27px}
+    .contact-form>*{grid-column:1 / -1;min-width:0}
+    .contact-form>.c-half{grid-column:auto}
+    .c-need{margin:0 0 -20px;padding:0;border:0;text-align:right;font-size:14.4px;font-weight:400;letter-spacing:0;color:var(--muted)}
+    .c-row{display:flex;flex-direction:column;align-items:stretch;padding:0}
+    .c-row>label,.c-row>.c-lab{display:flex;margin:0 0 13.5px;font-size:17.1px;font-weight:600;line-height:1.6;letter-spacing:0;color:#000}
+    .c-row.c-tall>label{padding-top:0}
+    .c-row .req{order:-1;margin:0 .3em 0 0;font-size:inherit;color:var(--accent)}
+    .c-w-460{max-width:none}
+    .contact-form input[type=text],.contact-form input[type=email],.contact-form input[type=tel],.contact-form input[type=password],.contact-form select,.contact-form textarea{
+      height:58.5px;padding:0 18px;font-size:16.2px;font-weight:400;letter-spacing:0;color:#000;
+      background-color:#fff;border:0;border-radius:4.5px;box-shadow:0 0 0 .8px var(--line);transition:box-shadow .2s}
+    .contact-form select{padding-right:44px;background-position:right 18px center}
+    .contact-form ::placeholder{color:#bcbcbc}
+    .contact-form textarea{display:block;height:117px;padding:18px;line-height:1.6}
+    .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{background-color:#fff;box-shadow:0 0 0 1px var(--accent)}
+    .c-fields{gap:10px}
+    .c-fields>.c-sep{font-size:16.2px;font-weight:400;color:var(--muted)}
+    .c-fields select#c-tel1{flex:0 0 200px}
+    .c-mail select{flex:0 0 220px}
+    #c-pw{max-width:440px}
+    .c-note{margin-top:10px;font-size:14.4px;font-weight:400;letter-spacing:0;color:var(--muted)}
+    /* 회신방법: 알약형 라디오 (37.8px, 14.4px/600), 선택 시 강조색 */
+    .c-radios{gap:9px;height:auto;padding:0;background:none;border-radius:0}
+    .c-radios label{position:relative;height:37.8px;padding:0 22.5px;font-size:14.4px;font-weight:600;letter-spacing:0;color:#000;
+      background:#fff;border:1px solid var(--line);border-radius:999px;transition:background-color .3s,color .3s,border-color .3s}
+    .c-radios input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+    .c-radios label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+    .c-radios label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+    .c-radios label:hover{border-color:var(--accent)}
+    /* 약관동의 박스 */
+    .c-agree{margin:0;padding:18px;border:0;border-radius:4.5px;background:#fcfcfc;box-shadow:0 0 0 .8px var(--line)}
+    .c-agree label{gap:10px;font-size:16.2px;font-weight:400;color:#000}
+    .c-agree input{width:18px;height:18px}
+    .c-view{height:auto;padding:0;border:0;border-radius:0;font-size:14.4px;font-weight:400;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+    .c-view:hover{color:#000}
+    .c-btns{padding-top:20px}
+    .c-btns button{width:152px;height:50px;border-radius:4.5px;font-size:16.2px;font-weight:600;letter-spacing:0}
+    .c-btns button:hover{opacity:.85}
+    /* Footer: 참고 사이트 1.4rem(12.6px), 항목 300 / 항목명 700 / Copyright 600 (색·배경 유지) */
+    .site-footer{font-size:12.6px;line-height:1.6;letter-spacing:0}
+    .f-info p{font-weight:300;line-height:1.6}
+    .f-info b{font-weight:700}
+    .f-copy{font-weight:600}
+  }
+  /* 참고 사이트 1240px 이하 단계 */
+  @media (min-width:1024px) and (max-width:1240px){
+    .tit,.s2 .tit,.s3 .tit{font-size:49.5px}
+    .desc,.s2 .desc,.s3 .desc{font-size:18px}
+    .feat .f-tit{font-size:49.5px}
+    .f-items h3{font-size:22.5px}
+    .feat-rhea{padding-top:108px;padding-bottom:108px}
+    .feat-phoenix{padding-bottom:108px}
+    .contact{padding:108px 0}
+    .contact-head .c-eyebrow{font-size:36px}
+  }
 </style>
 
 <header class="header" id="header">
@@ -453,7 +553,7 @@
         <p class="tit fade-up"><span class="en">Rhea</span><br>자가 혈액 생리활성 분자 증강</p>
         <p class="desc fade-up">최신 혈액 원심분리 기술을 적용한 완전 자동화 시스템으로<br>고품질 BaM 생산. 자가 유래 BaM을 효과적으로 농축</p>
         <a class="more fade-up" href="#rhea">자세히 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ar-mo" d="M5 12h14M13 6l6 6-6 6"/><path class="ar-pc" d="M7 17L17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
 
@@ -463,7 +563,7 @@
         <p class="tit fade-up"><span class="en">Phoenix</span><br>BaM 제조 시스템</p>
         <p class="desc fade-up">원클릭 자동화 시스템으로 BaM(생리활성분자),<br>고품질 혈소판을 효율적으로 생성합니다.</p>
         <a class="more fade-up" href="#phoenix">자세히 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ar-mo" d="M5 12h14M13 6l6 6-6 6"/><path class="ar-pc" d="M7 17L17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
 
@@ -518,14 +618,15 @@
       <div class="contact-head">
         <p class="c-eyebrow">Inquiry</p>
         <h2 class="c-tit" id="contact-tit">문의사항</h2>
+        <p class="c-desc">문의사항 궁금하신 부분이 있으면 문의해보세요.</p>
       </div>
       <form class="contact-form" onsubmit="return false">
         <p class="c-need"><span aria-hidden="true">*</span> 표시는 필수 입력 항목입니다.</p>
         <div class="c-row"><label for="c-cat">카테고리<span class="req">*</span></label>
           <div class="c-w-460"><select id="c-cat" required><option value="">선택</option></select></div></div>
-        <div class="c-row"><label for="c-name">이름/직함<span class="req">*</span></label>
+        <div class="c-row c-half"><label for="c-name">이름/직함<span class="req">*</span></label>
           <input id="c-name" type="text" required></div>
-        <div class="c-row"><label for="c-org">병원명/회사명<span class="req">*</span></label>
+        <div class="c-row c-half"><label for="c-org">병원명/회사명<span class="req">*</span></label>
           <input id="c-org" type="text" required></div>
         <div class="c-row"><label for="c-tel1">휴대전화<span class="req">*</span></label>
           <div class="c-fields">
