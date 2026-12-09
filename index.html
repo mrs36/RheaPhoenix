@@ -495,6 +495,18 @@
     .contact{padding:108px 0}
     .contact-head .c-eyebrow{font-size:36px}
   }
+  /* 기획 전 자리 표시 박스 (PC만) */
+  .ph-wrap{display:none}
+  @media (min-width:1024px){
+    .ph-wrap{display:block}
+    .ph{display:flex;align-items:center;justify-content:center;background:#f5f5f5;border:1px dashed #d0d0d0;color:#9a9a9a;font-size:16.2px;font-weight:500}
+    .ph-graph{height:1216px;background:#171b46;border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+    .ph-row{display:flex;gap:9px}
+    .ph-link1{flex:0 0 62.7%;height:390px}.ph-link2{flex:1 1 auto;height:390px}
+    .ph-cert{display:flex;gap:57px;width:min(1616px,calc(100% - var(--side)*2));margin:0 auto;padding:153px 0}
+    .ph-cert-txt{flex:0 0 559px;height:110px}.ph-cert-list{flex:1 1 auto;height:350px}
+    .ph-banner{height:476px}
+  }
 </style>
 
 <header class="header" id="header">
@@ -617,6 +629,13 @@
       </ul>
     </div>
   </section>
+  <!-- 기획 전 자리 표시 (Figma 레이아웃: 그래프 · 임상연구 · Certificate · 배너) — PC만 표시, 내용 확정 후 교체 -->
+  <div class="ph-wrap" aria-hidden="true">
+    <div class="ph ph-graph"><span>그래프 영역</span></div>
+    <div class="ph-row"><div class="ph ph-link1"><span>이미지 링크 영역 1</span></div><div class="ph ph-link2"><span>이미지 링크 영역 2</span></div></div>
+    <div class="ph-cert"><div class="ph ph-cert-txt"><span>제목·설명</span></div><div class="ph ph-cert-list"><span>Certificate 영역</span></div></div>
+    <div class="ph ph-banner"><span>배너 영역</span></div>
+  </div>
   <section class="contact" id="contact" aria-labelledby="contact-tit">
     <div class="contact-in">
       <div class="contact-head">
